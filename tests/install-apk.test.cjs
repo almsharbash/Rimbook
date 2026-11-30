@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const release = fs.readFileSync(path.join(root, '.github/workflows/android-release.yml'), 'utf8');
+const preview = fs.readFileSync(path.join(root, '.github/workflows/android-preview.yml'), 'utf8');
+assert.ok(html.includes('id="btnInstall"'), 'the page should have a single app-install button');
+assert.ok(!html.includes('id="btnApk"'), 'separate APK download control must be removed');
+assert.ok(!html.includes('تحميل APK'), 'APK download label must not appear in the user interface');
+assert.ok(html.includes('window.addEventListener("appinstalled"'), 'installation event should be handled');
+assert.ok(html.includes('button.hidden = true'), 'install button should disappear after installation');
+assert.ok(html.includes('isStandalone() || isNativeAndroid()'), 'button should be hidden in installed app modes');
+assert.ok(release.includes('release-files/Rimbook-Android.apk'), 'release workflow should still publish APK for release distribution');
+assert.ok(preview.includes('app-debug.apk'), 'preview workflow remains separate');
+console.log('Install button behavior checks passed.');
