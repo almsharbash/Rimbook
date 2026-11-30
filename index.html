@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#089eae">
+<meta name="description" content="Rimbook - إدارة الأعمال والمشاريع والعمال واليوميات والأجور والمشتريات والحسابات، مع دعم العمل دون اتصال.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./rimbook-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./rimbook-icon-192x192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Rimbook | إدارة الأعمال</title>
+<style>
+:root{--bg:#090d16;--card:#111827;--in:#070b12;--bd:#1f2937;--tx:#f3f4f6;--mu:#9ca3af;--ac:#19c6cf;--p:#078da0;--ok:#10b981;--bad:#f43f5e;--warn:#f59e0b}
+[data-theme=light]{--bg:#f2fbfc;--card:#fff;--in:#eff9fa;--bd:#d5e9ec;--tx:#17343a;--mu:#58757b;--ac:#078da0;--p:#078da0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:0 0 calc(112px + max(24px,env(safe-area-inset-bottom,0px)));font-family:system-ui,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;min-width:0;background:var(--card);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}.brand img{width:38px;height:38px;object-fit:cover;border-radius:11px;border:1px solid var(--bd)}header h1{margin:0;white-space:nowrap;flex:0 0 auto;font-size:clamp(15px,4.4vw,21px);color:var(--ac);font-family:system-ui,Tahoma,Arial,sans-serif;letter-spacing:1.2px;font-weight:850}
+.hdr{display:flex;gap:8px;align-items:center;min-width:0;flex:1;justify-content:flex-start}
+#net{font-size:11px;color:var(--mu)}
+main{max-width:520px;margin:auto;padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--bd);padding:5px 0 calc(5px + max(24px,env(safe-area-inset-bottom,0px)));overflow-x:auto;min-height:68px}
+nav button{background:none;color:var(--mu);border:0;font:inherit;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;cursor:pointer;flex:1;min-width:56px}
+nav button span{font-size:17px}
+nav button.on{color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.card>b,.card>h2{display:block;margin-bottom:8px;color:var(--ac);font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.grid3 .card{margin:0;padding:10px 6px}
+.grid3 h3{margin:4px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grid2 .card{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.strip button{min-width:52px}
+input,select,textarea{font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--in);color:var(--tx);max-width:100%}
+textarea{resize:vertical}
+button{font:inherit;font-size:12px;cursor:pointer;border:1px solid var(--bd);background:var(--in);color:var(--tx);padding:7px 12px;border-radius:10px}
+button.p,button.on{background:var(--p);border-color:var(--p);color:#fff}
+button.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled{opacity:.4}
+.item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--bd)}
+.item>span{flex:1}
+.item.done span{text-decoration:line-through;color:var(--mu)}
+.tag{font-size:10px;padding:2px 7px;border-radius:99px;background:var(--bd)}
+.tag.ok{background:var(--ok);color:#fff}
+.tag.bad{background:var(--bad);color:#fff}
+.tag.warn{background:var(--warn);color:#fff}
+.muted{color:var(--mu);font-size:12px}
+.hi{color:var(--bad)}
+.ok{color:var(--ok)}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:50;max-width:90%}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);background:var(--bd);display:inline-flex;align-items:center;justify-content:center;font-size:40px}
+#quickSearch{width:clamp(96px,34vw,190px);min-width:0;flex:1;padding:8px 10px;font-size:12px}
+#searchResults{position:sticky;top:54px;z-index:19;max-width:520px;margin:0 auto;padding:0 12px;max-height:55vh;overflow:auto;background:var(--bg)}
+#searchResults[hidden]{display:none}
+.search-heading,.search-empty{background:var(--card);border:1px solid var(--bd);padding:10px 12px;color:var(--mu);font-size:12px}
+.search-hit{display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:3px;border-radius:0;background:var(--card);padding:11px 12px;text-align:right}
+.search-hit+ .search-hit{border-top:0}
+.search-hit small{color:var(--mu);font-size:11px}
+.home-profile{display:flex;align-items:center;gap:10px;width:100%;padding:8px;background:var(--in);text-align:right;margin-bottom:12px}
+.home-profile img,.home-profile>span:first-child{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--ac);display:flex;align-items:center;justify-content:center;font-size:27px;background:var(--bd)}
+.home-profile>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:2px}
+.home-profile small{font-size:11px;color:var(--mu)}
+.home-profile strong{font-size:24px;color:var(--ac)}
+
+.worker-actions{gap:10px}.worker-actions button.card{background:linear-gradient(145deg,var(--card),var(--in));border:1px solid var(--ac);border-radius:15px;color:var(--tx);font-weight:650;box-shadow:0 3px 10px rgba(0,0,0,.08)}.worker-actions button.card:active{transform:scale(.98)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}audio{width:100%;margin-top:8px}
+.mic{position:fixed;bottom:calc(84px + max(24px,env(safe-area-inset-bottom,0px)));left:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--p);color:#fff;font-size:24px;border:0;box-shadow:0 4px 16px rgba(37,99,235,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.mic.rec{background:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--in);border:1px solid var(--bd);font-size:11px;margin:2px}
+.progress{height:8px;background:var(--in);border-radius:99px;overflow:hidden;margin:6px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--ac),var(--p));transition:width .3s}
+canvas{max-width:100%}
+details summary{cursor:pointer;padding:4px 0}
+pre{overflow-x:auto}
+/* Mobile layout: reserve space for Android system navigation and prevent header clipping. */
+@media (max-width:600px){
+header{padding:8px 10px;gap:8px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr)}
+.brand{gap:6px;min-width:0}
+.brand img{width:34px;height:34px;flex:0 0 34px}
+header h1{font-size:clamp(14px,4.2vw,19px);letter-spacing:.35px;max-width:none}
+.hdr{gap:5px;min-width:0;width:100%}
+#quickSearch{width:100%;min-width:0;max-width:none;padding:8px 7px;font-size:11px}
+#net{display:none}
+#btnInstall{font-size:10px;padding:6px 7px;white-space:nowrap}
+nav{min-height:72px;padding:5px 0 calc(8px + max(24px,env(safe-area-inset-bottom,0px)))}
+nav button{min-width:0;padding:4px 2px;font-size:10px;white-space:nowrap}
+nav button span{font-size:19px}
+.mic{width:52px;height:52px;bottom:calc(88px + max(24px,env(safe-area-inset-bottom,0px)))}
+footer#appFooter{margin-bottom:24px}
+}
+@media (max-width:370px){
+header{grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px;padding-inline:8px}
+.brand img{width:30px;height:30px;flex-basis:30px}
+header h1{font-size:14px;letter-spacing:0}
+#quickSearch{font-size:10px}
+nav button{font-size:9px}
+}
+/* Keep every screen inside the phone viewport; prevent grid and form overflow. */
+html,body{max-width:100%;overflow-x:hidden}
+main,#view,.card,.grid2,.grid3,.row{min-width:0;max-width:100%}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+input,select,textarea,button{min-width:0;max-width:100%}
+.item>span{min-width:0;overflow-wrap:anywhere}
+canvas{display:block;width:100%;height:auto}
+@media(max-width:600px){
+  header{grid-template-columns:minmax(0,42%) minmax(0,1fr)}
+  .brand{min-width:0;overflow:hidden}
+  header h1{font-size:clamp(13px,4vw,18px);letter-spacing:0;min-width:0}
+  main{padding:10px}
+  .grid3{gap:6px}
+  .grid3 .card{padding:8px 4px;overflow-wrap:anywhere}
+  .grid2{gap:7px}
+}
+@media(max-width:350px){
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  header{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+}
+@media print{header,nav,.mic{display:none}}
+footer#appFooter[hidden]{display:none!important}
+footer#appFooter{max-width:520px;margin:18px auto 100px;padding:18px 14px;text-align:center;border-top:1px solid var(--bd);color:var(--mu);font-size:12px;line-height:1.9}footer#appFooter a{color:var(--ac);text-decoration:none}footer#appFooter button{margin-top:8px}footer#appFooter .rim-link{color:#dc2626;font-size:11px;font-weight:500;text-decoration:none;opacity:.9}footer#appFooter .rim-link:focus,footer#appFooter .rim-link:hover{text-decoration:underline}
+
+/* Phase 2 dashboard: responsive, data-driven summary with no invented finance values. */
+.home-dashboard .home-metrics .card{border-radius:12px;background:var(--in);}
+.home-dashboard .home-metrics h3{margin:5px 0 0;font-size:clamp(18px,5vw,25px);color:var(--ac);}
+.home-dashboard .home-metrics small{font-size:11px;line-height:1.35;display:block;}
+.home-progress{margin-top:10px;padding:8px 0;}
+.home-active-project{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--bd);padding-top:10px;}
+.home-active-project b{flex:1;min-width:120px;}
+.home-quick .grid2 button{min-height:42px;}
+.home-followup .item{gap:6px;}
+@media(max-width:370px){.home-dashboard .home-metrics .card{padding:7px 3px}.home-dashboard .home-metrics small{font-size:10px}}
+/* Phase 3 business-suite hub: inspired by ERP navigation patterns, original Rimbook implementation. */
+.business-hero{background:linear-gradient(135deg,var(--card),var(--in));border-color:var(--ac);}
+.business-hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.business-kicker{font-size:10px;letter-spacing:1.4px;color:var(--ac);font-weight:800}
+.business-hero h2{font-size:24px;margin:8px 0 4px;color:var(--tx)}
+.business-hero p{font-size:12px;color:var(--mu);margin:0}
+.business-kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.business-kpi{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 8px;min-width:0;text-align:center}
+.business-kpi small{display:block;color:var(--mu);font-size:10px;line-height:1.4;min-height:28px}
+.business-kpi strong{display:block;font-size:24px;color:var(--ac);margin-top:4px;overflow-wrap:anywhere}
+.business-alert-line{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--bd);font-size:12px}
+.business-alert-line span{flex:1;min-width:0}.business-alert-line b{font-size:17px;color:var(--ac)}.business-alert-line button{padding:5px 8px}
+.business-alert-line.attention b{color:var(--warn)}
+.business-finance-row{border-top:1px solid var(--bd);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px}
+.business-finance-row small{grid-column:1/-1;color:var(--mu)}.business-finance-row span{text-align:left}
+.business-modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.business-modules h3{grid-column:1/-1;font-size:13px;color:var(--ac);margin:12px 0 2px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+.business-module{display:flex;align-items:center;gap:7px;min-height:72px;text-align:right;padding:10px;background:var(--in);position:relative;border-radius:12px}
+.business-module-icon{font-size:20px;flex:0 0 24px}.business-module-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.business-module-copy b{font-size:12px}.business-module-copy small{font-size:10px;color:var(--mu);line-height:1.4}
+.business-module-arrow{font-size:18px;color:var(--ac)}.business-module-tag{position:absolute;top:4px;left:4px;font-size:9px;color:var(--mu)}
+@media(max-width:360px){.business-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.business-modules{grid-template-columns:minmax(0,1fr)}.business-module{min-height:62px}}
+
+
+.phase4-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.phase4-head span{font-size:10px;letter-spacing:1px;color:var(--ac);font-weight:800}.phase4-head h2{margin:5px 0;font-size:22px}.phase4-head p{font-size:12px;color:var(--mu);margin:0;max-width:600px}.phase4-currency h3{font-size:14px;margin:0 0 10px}.phase4-total-grid,.phase4-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.phase4-total-grid>div,.phase4-project-grid>div{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:10px;min-width:0}.phase4-total-grid small,.phase4-project-grid small{display:block;color:var(--mu);font-size:11px}.phase4-total-grid b,.phase4-project-grid b{display:block;margin-top:5px;font-size:16px;overflow-wrap:anywhere}.phase4-project header{display:flex;align-items:center;justify-content:space-between;gap:8px}.phase4-project h3{margin:0;font-size:16px}.phase4-currency{color:var(--ac);font-size:12px}.phase4-detail{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--bd);font-size:12px}.phase4-detail span{color:var(--mu)}.phase4-positive b{color:var(--ok,#10b981)}.phase4-negative b{color:var(--warn,#f43f5e)}.phase4-project footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}.phase4-project footer small{flex:1;color:var(--mu)}.phase4-project footer button{padding:6px 9px}.phase4-section-title{margin:16px 4px 8px}.phase4-note{font-size:11px;line-height:1.7}
+
+.pe-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.pe-head small{color:var(--ac);font-weight:800;letter-spacing:.6px;font-size:10px}.pe-head h2{margin:5px 0}.pe-head p,.pe-note{color:var(--mu);font-size:12px;line-height:1.7}.pe-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.pe-kpis>div,.pe-stage-grid>div{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:10px}.pe-kpis small,.pe-stage-grid small{display:block;color:var(--mu);font-size:11px}.pe-kpis b,.pe-stage-grid b{display:block;margin-top:5px;font-size:16px;overflow-wrap:anywhere}.pe-red{color:var(--warn,#f43f5e)}.pe-form{display:grid;gap:9px}.pe-form label,.pe-stage label{display:grid;gap:5px;font-size:12px}.pe-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pe-section{margin:16px 4px 8px}.pe-stage{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0}.pe-stage header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pe-stage h3{margin:0 0 5px;font-size:15px}.pe-stage header small{color:var(--mu);font-size:11px}.pe-stage p{font-size:12px;line-height:1.6}.pe-stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.pe-progress{height:9px;background:var(--in);border-radius:99px;overflow:hidden;margin:12px 0 5px}.pe-progress>div{height:100%;background:var(--ac);border-radius:99px}.pe-stage input[type=range]{width:100%}.pe-stage .row input{min-width:0;flex:1}.pe-alert{color:var(--warn,#f43f5e);font-weight:700}.pe-note{margin:10px 0 0}@media(max-width:360px){.pe-form-grid{grid-template-columns:1fr}.pe-head{gap:5px}.pe-head h2{font-size:19px}}
+
+</style>
+</head>
+<body data-theme="dark">
+<header>
+  <div class="brand"><img src="./rimbook-icon-192x192.png" alt="Rimbook"><h1>RIMBOOK</h1></div>
+  <div class="hdr">
+    <input id="quickSearch" type="search" autocomplete="off" placeholder="🔎 بحث سريع..." aria-label="ابحث في المفكرة" oninput="searchRimbook(this.value)" onkeydown="searchRimbookKey(event)">
+    <span id="net"></span>
+    <button id="btnInstall" class="p" type="button" hidden>📲 تثبيت التطبيق</button>
+  </div>
+</header>
+<div id="searchResults" hidden aria-live="polite"></div>
+<main id="view"></main>
+<button id="micBtn" class="mic" onclick="voiceCapture()" aria-label="التسجيل الصوتي">🎤</button>
+<nav id="tabs"></nav>
+<footer id="appFooter"><strong>تطوير Yasser-ALhussen</strong><br>📍 درعا - سوريا 🇸🇾<br>📧 <a href="mailto:kalimat2026go@gmail.com">kalimat2026go@gmail.com</a><br><a class="rim-link" href="https://hassan2026go.github.io/Rimail/" target="_blank" rel="noopener noreferrer" aria-label="منصة ريم">ريم</a><br><button type="button" onclick="go('about')">حول التطبيق</button></footer>
+
+<script src="./app.js"></script>
+<script src="./sync.js"></script>
+<script src="./business.js"></script>
+<script src="./integrations.js"></script>
+<script src="./charts.js"></script>
+<script src="./push.js"></script>
+<script src="./invoices.js"></script>
+<script src="./project-finance-core.js"></script>
+<script src="./project-finance.js"></script>
+<script src="./project-engineering-core.js"></script>
+<script src="./project-engineering.js"></script>
+<script src="./materials-core.js"></script>
+<script src="./materials.js"></script>
+<script src="./contacts.js"></script>
+<script src="./attachments.js"></script>
+<script src="./tts.js"></script>
+<script src="./i18n.js"></script>
+<script src="./ai-suggest.js"></script>
+<script src="./crypto.js"></script>
+<script src="./compare.js"></script>
+<script>
+(() => {
+  let installEvent = null;
+  const button = document.getElementById("btnInstall");
+  if (!button) return;
+  const displayMode = window.matchMedia("(display-mode: standalone)");
+  const isStandalone = () => displayMode.matches || window.navigator.standalone === true;
+  const isNativeAndroid = () => !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+  const refreshInstallButton = () => { button.hidden = isStandalone() || isNativeAndroid(); };
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installEvent = event;
+    refreshInstallButton();
+  });
+  window.addEventListener("appinstalled", () => {
+    installEvent = null;
+    button.hidden = true;
+    button.disabled = false;
+    if (typeof toast === "function") toast("تم تثبيت Rimbook بنجاح");
+  });
+  if (typeof displayMode.addEventListener === "function") {
+    displayMode.addEventListener("change", refreshInstallButton);
+  } else if (typeof displayMode.addListener === "function") {
+    displayMode.addListener(refreshInstallButton);
+  }
+  button.addEventListener("click", async () => {
+    if (isStandalone() || isNativeAndroid()) { button.hidden = true; return; }
+    if (installEvent) {
+      const promptEvent = installEvent;
+      installEvent = null;
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          button.textContent = "⏳ جارٍ تثبيت التطبيق…";
+          button.disabled = true;
+          refreshInstallButton();
+        } else {
+          button.textContent = "📲 تثبيت التطبيق";
+          button.disabled = false;
+          refreshInstallButton();
+        }
+      } catch (error) {
+        refreshInstallButton();
+        if (typeof toast === "function") toast("تعذر فتح نافذة التثبيت. استخدم قائمة المتصفح لإضافة التطبيق إلى الشاشة الرئيسية.");
+      }
+      return;
+    }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    alert(ios
+      ? "لتثبيت Rimbook: افتح الصفحة في Safari، اضغط مشاركة ثم اختر إضافة إلى الشاشة الرئيسية."
+      : "لتثبيت Rimbook: افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». سيختفي هذا الزر بعد تثبيت التطبيق.");
+  });
+  refreshInstallButton();
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", {scope:"./"})
+        .then(() => { const n=document.getElementById("net"); if(n) n.textContent="جاهز للعمل دون اتصال"; })
+        .catch(err => console.error("Service Worker:", err));
+    });
+  }
+})();
+</script>
+<script src="./activation.js"></script>
+<script src="./reminders.js"></script>
+<script src="./pro.js"></script>
+<script src="./offline-speech.js"></script>
+<script src="./voice-ledger.js"></script>
+<script src="./receipts.js"></script>
+<script src="./notebook.js"></script>
+<script src="./workforce.js"></script>
+<script src="./backup.js"></script>
+<script src="./google-workspace.js"></script>
+<script src="./purchases.js"></script>
+<script src="./ledger-core.js"></script>
+<script src="./ledgers.js"></script>
+<script src="./alarms.js"></script>
+<script src="./calendar-core.js"></script>
+<script src="./calendar.js"></script>
+<script src="./employment-core.js"></script>
+<script src="./employment.js"></script>
+<script src="./projects-core.js"></script>
+<script src="./projects.js"></script>
+<script src="./share-center.js"></script>
+<script src="./backup-all.js"></script>
+<script src="./dictation.js"></script>
+<script src="./diary-core.js"></script>
+<script src="./diary.js"></script>
+<script src="./wipe-all.js"></script>
+<script src="./install-share.js"></script>
+<script src="./about-guide.js"></script>
+</body>
+</html>

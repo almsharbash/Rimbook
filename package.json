@@ -1,0 +1,17 @@
+{
+  "name": "rimbook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rimbook Android preview wrapper",
+  "scripts": {
+    "android:sync": "cap sync android",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
